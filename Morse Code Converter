@@ -1,0 +1,189 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+char morseToChar(string m) {
+    if (m == ".-") return 'A';
+    else if (m == "-...") return 'B';
+    else if (m == "-.-.") return 'C';
+    else if (m == "-..") return 'D';
+    else if (m == ".") return 'E';
+    else if (m == "..-.") return 'F';
+    else if (m == "--.") return 'G';
+    else if (m == "....") return 'H';
+    else if (m == "..") return 'I';
+    else if (m == ".---") return 'J';
+    else if (m == "-.-") return 'K';
+    else if (m == ".-..") return 'L';
+    else if (m == "--") return 'M';
+    else if (m == "-.") return 'N';
+    else if (m == "---") return 'O';
+    else if (m == ".--.") return 'P';
+    else if (m == "--.-") return 'Q';
+    else if (m == ".-.") return 'R';
+    else if (m == "...") return 'S';
+    else if (m == "-") return 'T';
+    else if (m == "..-") return 'U';
+    else if (m == "...-") return 'V';
+    else if (m == ".--") return 'W';
+    else if (m == "-..-") return 'X';
+    else if (m == "-.--") return 'Y';
+    else if (m == "--..") return 'Z';
+
+    // Numbers
+    else if (m == "-----") return '0';
+    else if (m == ".----") return '1';
+    else if (m == "..---") return '2';
+    else if (m == "...--") return '3';
+    else if (m == "....-") return '4';
+    else if (m == ".....") return '5';
+    else if (m == "-....") return '6';
+    else if (m == "--...") return '7';
+    else if (m == "---..") return '8';
+    else if (m == "----.") return '9';
+
+    // Symbols
+    else if (m == "--..--") return ',';
+    else if (m == "..--..") return '?';
+    else if (m == "-....-") return '-';
+    else if (m == ".-.-.-") return '.';
+    else if (m == "..--.-") return '_';
+
+    return '?'; // If unknown symbol
+}
+
+int main() {
+    int choice = 0;
+
+    while (choice != 4) {
+        cout<< "=======================================================";
+        cout<< "\n================ MORSE CODE TRANSLATOR ================" << endl;
+        cout<< "=======================================================" << endl;
+        cout<< "1. English to Morse" << endl;
+        cout<< "2. Morse to English" << endl;
+        cout<< "3. View Morse Chart" << endl;
+        cout<< "4. Exit" << endl;
+        cout<< "==========================" << endl;
+        cout<< "Choose an option (1-4): ";
+        cin>> choice;
+        cin.ignore(); // Clear Enter key before using getline
+        cout<< " " << endl;
+
+        if (choice == 1) {
+            string text;
+            cout<< "==========================" << endl;
+            cout<< "English to Morse Selected!" << endl;
+            cout<< "==========================" << endl;
+            cout<< "Enter English text: ";
+            getline(cin, text);
+
+            cout<< "Morse: ";
+            for (int i = 0; i < text.length(); i++) {
+                char c = text[i];
+                if (c >= 'a' && c <= 'z') c = c - 32; // Make uppercase
+
+                if (c == 'A') cout<< ".- ";
+                else if (c == 'B') cout<< "-... ";
+                else if (c == 'C') cout<< "-.-. ";
+                else if (c == 'D') cout<< "-.. ";
+                else if (c == 'E') cout<< ". ";
+                else if (c == 'F') cout<< "..-. ";
+                else if (c == 'G') cout<< "--. ";
+                else if (c == 'H') cout<< ".... ";
+                else if (c == 'I') cout<< ".. ";
+                else if (c == 'J') cout<< ".--- ";
+                else if (c == 'K') cout<< "-.- ";
+                else if (c == 'L') cout<< ".-.. ";
+                else if (c == 'M') cout<< "-- ";
+                else if (c == 'N') cout<< "-. ";
+                else if (c == 'O') cout<< "--- ";
+                else if (c == 'P') cout<< ".--. ";
+                else if (c == 'Q') cout<< "--.- ";
+                else if (c == 'R') cout<< ".-. ";
+                else if (c == 'S') cout<< "... ";
+                else if (c == 'T') cout<< "- ";
+                else if (c == 'U') cout<< "..- ";
+                else if (c == 'V') cout<< "...- ";
+                else if (c == 'W') cout<< ".-- ";
+                else if (c == 'X') cout<< "-..- ";
+                else if (c == 'Y') cout<< "-.-- ";
+                else if (c == 'Z') cout<< "--.. ";
+                else if (c == '0') cout<< "----- ";
+                else if (c == '1') cout<< ".---- ";
+                else if (c == '2') cout<< "..--- ";
+                else if (c == '3') cout<< "...-- ";
+                else if (c == '4') cout<< "....- ";
+                else if (c == '5') cout<< "..... ";
+                else if (c == '6') cout<< "-.... ";
+                else if (c == '7') cout<< "--... ";
+                else if (c == '8') cout<< "---.. ";
+                else if (c == '9') cout<< "----. ";
+                else if (c == ',') cout<< "--..-- ";
+                else if (c == '?') cout<< "..--.. ";
+                else if (c == '-') cout<< "-....- ";
+                else if (c == '.') cout<< ".-.-.- ";
+                else if (c == '_') cout<< "..--.- ";
+                else if (c == ' ') cout<< "/ ";
+            }
+            cout << "\n " << endl;
+        }
+        else if (choice == 2) {
+            string morse;
+            cout<< "==========================" << endl;
+            cout<< "Morse to English Selected!" << endl;
+            cout<< "==========================" << endl;
+            cout<< "Enter Morse (separate letters with spaces, words with /):" << endl;
+            getline(cin, morse);
+
+            cout<< "English: ";
+            string currentCode = "";
+
+            for (int i = 0; i < morse.length(); i++) {
+                if (morse[i] == ' ') {
+                    // End of one Morse character
+                    if (currentCode == "/") {
+                        cout<< " ";
+                    } else if (currentCode != "") {
+                        cout<< morseToChar(currentCode);
+                    }
+                    currentCode = ""; // Reset for next letter
+                } else {
+                    currentCode += morse[i]; // Build up dots and dashes
+                }
+            }
+
+            // Translate the very last character after the loop finishes
+            if (currentCode != "" && currentCode != "/") {
+                cout<< morseToChar(currentCode);
+            }
+            cout<< "\n" << endl;
+        }
+        else if (choice == 3) {
+            cout<< "=======================================================" << endl;
+            cout<< "\t\t\t\t--- MORSE REFERENCE ---" << endl;
+            cout<< "=======================================================" << endl;
+            cout<< "====================== ALPHABETS ======================" << endl;
+            cout<< "A: .-    B: -...  C: -.-.  D: -..   E: .     F: ..-." << endl;
+            cout<< "G: --.   H: ....  I: ..    J: .---  K: -.-   L: .-.." << endl;
+            cout<< "M: --    N: -.    O: ---   P: .--.  Q: --.-  R: .-." << endl;
+            cout<< "S: ...   T: -     U: ..-   V: ...-  W: .--   X: -..-" << endl;
+            cout<< "Y: -.--  Z: --.." << endl;
+            cout<< "======================= NUMBERS =======================" << endl;
+            cout<< "0: ----- 1: .---- 2: ..--- 3: ...-- 4: ....- 5: ....." << endl;
+            cout<< "6: -.... 7: --... 8: ---.. 9: ----." << endl;
+            cout<< "======================= SYMBOLS =======================" << endl;
+            cout<< ",: --..--  ?: ..--..  -: -....-  .: .-.-.-  _: ..--.-" << endl;
+            cout<< " " << endl;
+        }
+        else if (choice == 4) {
+            cout<< "==========================" << endl;
+            cout<< "Exiting Program...!" << endl;
+            cout<< "==========================" << endl;
+        }
+        else {
+            cout<< "Invalid choice. Try again." << endl;
+        }
+    }
+
+    return 0;
+}
