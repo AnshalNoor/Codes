@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string>
-using namepace std;
+using namespace std;
 
 char morseToChar(string m) {
     if (m == ".-") return 'A';
