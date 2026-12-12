@@ -7,7 +7,7 @@ int main()
 
     int opt;
 
-    /* ========================= CALCULATOR BASE ========================= */
+    /* ========================== CALCULATOR BASE ========================= */
     cout << "=========================" << endl;
     cout << "Anshal's Scientific Calculator" << endl;
     cout << "=========================" << endl;
